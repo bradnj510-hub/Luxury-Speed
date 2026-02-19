@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Speed | Autos Deportivos</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins', sans-serif;}
+body{background:#0f0f0f;color:white;}
+
+header{
+padding:40px;
+text-align:center;
+background:#000;
+}
+header h1{color:#ff0000;font-size:50px;}
+
+.filtros{
+text-align:center;
+margin:30px;
+}
+
+.filtros button{
+margin:5px;
+padding:10px 20px;
+background:#ff0000;
+border:none;
+color:white;
+border-radius:20px;
+cursor:pointer;
+}
+
+.autos{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+padding:40px;
+}
+
+.auto{
+background:#1c1c1c;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 0 15px rgba(255,0,0,.2);
+transition:.3s;
+}
+
+.auto:hover{transform:scale(1.05);}
+
+.auto img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.auto-info{
+padding:20px;
+}
+
+.precio{
+color:#00ff88;
+font-weight:bold;
+margin:10px 0;
+}
+
+.btn{
+display:inline-block;
+margin-top:10px;
+padding:8px 15px;
+background:#ff0000;
+border:none;
+color:white;
+border-radius:20px;
+cursor:pointer;
+}
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.8);
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+background:#1c1c1c;
+padding:30px;
+border-radius:15px;
+max-width:500px;
+width:90%;
+}
+
+.close{
+float:right;
+cursor:pointer;
+color:red;
+font-size:20px;
+}
+
+footer{
+background:#000;
+text-align:center;
+padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Luxury Speed</h1>
+<p>Autos Deportivos Premium</p>
+</header>
+
+<div class="filtros">
+<button onclick="filtrar('todos')">Todos</button>
+<button onclick="filtrar('ferrari')">Ferrari</button>
+<button onclick="filtrar('lamborghini')">Lamborghini</button>
+<button onclick="filtrar('porsche')">Porsche</button>
+</div>
+
+<section class="autos">
+
+<div class="auto ferrari">
+<img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888">
+<div class="auto-info">
+<h3>Ferrari 488 GTB</h3>
+<p class="precio">$320,000 USD</p>
+<button class="btn" onclick="verDetalles('Ferrari 488 GTB','670 HP','0-100 en 3.0s','Rojo, Negro, Amarillo')">Ver Detalles</button>
+</div>
+</div>
+
+<div class="auto lamborghini">
+<img src="https://images.unsplash.com/photo-1621135802920-133df287f89c">
+<div class="auto-info">
+<h3>Lamborghini Aventador</h3>
+<p class="precio">$450,000 USD</p>
+<button class="btn" onclick="verDetalles('Lamborghini Aventador','740 HP','0-100 en 2.9s','Verde, Amarillo, Blanco')">Ver Detalles</button>
+</div>
+</div>
+
+<div class="auto porsche">
+<img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d">
+<div class="auto-info">
+<h3>Porsche 911 Turbo S</h3>
+<p class="precio">$210,000 USD</p>
+<button class="btn" onclick="verDetalles('Porsche 911 Turbo S','640 HP','0-100 en 2.7s','Negro, Azul, Gris')">Ver Detalles</button>
+</div>
+</div>
+
+</section>
+
+<div class="modal" id="modal">
+<div class="modal-content">
+<span class="close" onclick="cerrarModal()">✖</span>
+<h2 id="titulo"></h2>
+<p id="potencia"></p>
+<p id="aceleracion"></p>
+<p id="colores"></p>
+</div>
+</div>
+
+<footer>
+<p>© 2026 Luxury Speed</p>
+</footer>
+
+<script>
+function filtrar(marca){
+let autos=document.querySelectorAll('.auto');
+autos.forEach(auto=>{
+if(marca==='todos'){
+auto.style.display='block';
+}else{
+auto.style.display=auto.classList.contains(marca)?'block':'none';
+}
+});
+}
+
+function verDetalles(nombre,potencia,aceleracion,colores){
+document.getElementById("modal").style.display="flex";
+document.getElementById("titulo").innerText=nombre;
+document.getElementById("potencia").innerText="Potencia: "+potencia;
+document.getElementById("aceleracion").innerText="Aceleración: "+aceleracion;
+document.getElementById("colores").innerText="Colores disponibles: "+colores;
+}
+
+function cerrarModal(){
+document.getElementById("modal").style.display="none";
+}
+</script>
+
+</body>
+</html>
+
